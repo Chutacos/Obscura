@@ -2,6 +2,8 @@
 
 **Status:** proposed design, not implemented or benchmarked. Companion: `CODEX_PROMPT.md` (implementation authority), `PROJECT_ENGINEERING_GUIDE.md` (rationale). This design uses distributed CQRS without event sourcing, hexagonal architecture, and privacy by design. The four services are independent binaries; a projection worker is part of Query, not a fifth service. All data is synthetic.
 
+Phase 1 design details are in the [implementation plan](docs/IMPLEMENTATION_PLAN.md), [decision records](docs/adr/README.md), [service contracts](docs/architecture/SERVICE_CONTRACTS.md), [logical schema](docs/architecture/SCHEMA.md), and [threat model](docs/privacy/THREAT_MODEL.md). See [implementation status](docs/IMPLEMENTATION_STATUS.md) for verification evidence.
+
 ## 1. Context and objectives
 
 Obscura serves authorized applications managing user profiles. Support receives contact information, analytics receives generalized demographics and scoped tokens, and optionally marketing receives contact data only with consent. The system must keep sensitive attributes encrypted at rest, avoid raw attributes in durable messages, synchronize separate read models, and erase copies across service boundaries reliably. Ordinary data freshness may lag; privacy authorization must use current authoritative state. This architecture deliberately favors denial over disclosure when dependencies fail.
